@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compostable vs. Biodegradable</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0e1a;--surface:#111827;--card:#1a2332;--border:#2a3a4e;--accent:#10b981;--accent2:#3b82f6;--text:#e2e8f0;--muted:#94a3b8;--white:#fff;--red:#ef4444;--amber:#f59e0b;--green:#10b981}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+nav .inner{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:8px}
+nav .brand{font-weight:700;font-size:14px;color:var(--accent);white-space:nowrap}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--muted);font-size:12px;padding:4px 8px;border-radius:6px;transition:.2s;white-space:nowrap}
+nav .links a:hover,nav .links a.active{color:var(--white);background:var(--card);text-decoration:none}
+nav .links a.cc-link{color:var(--accent2);border:1px solid var(--accent2);font-weight:600}
+nav .links a.cc-link:hover{background:var(--accent2);color:var(--white)}
+.hero{padding:50px 0 30px;text-align:center}
+.hero h1{font-size:2.2em;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05em;max-width:700px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:28px;padding:20px 0;flex-wrap:wrap}
+.stat{text-align:center}.stat .num{font-size:1.7em;font-weight:800;color:var(--white)}.stat .label{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;gap:16px;margin:24px 0}.grid-2{grid-template-columns:repeat(auto-fill,minmax(350px,1fr))}.grid-3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:.2s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.card h3{font-size:1.05em;margin-bottom:6px;color:var(--white)}.card p{color:var(--muted);font-size:.88em}
+.badge{display:inline-block;background:var(--accent);color:var(--bg);font-size:.65em;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.badge-amber{background:var(--amber)}.badge-blue{background:var(--accent2)}
+.card .meta{font-size:.78em;color:var(--muted);margin-top:10px}
+.section{padding:32px 0}.section h2{font-size:1.5em;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.83em;margin:16px 0}
+th{background:var(--surface);color:var(--accent);text-align:left;padding:10px 12px;font-weight:600;position:sticky;top:48px}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}tr:hover td{background:rgba(16,185,129,.04)}
+.progress{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress .bar{height:100%;border-radius:3px}
+.back{display:inline-block;color:var(--muted);font-size:.88em;margin-bottom:16px}.back:hover{color:var(--accent)}
+.dl-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:8px 0;transition:.2s}
+.dl-card:hover{border-color:var(--accent);text-decoration:none}.dl-card .icon{font-size:1.8em}.dl-card .info h4{color:var(--white);margin-bottom:2px;font-size:.95em}.dl-card .info p{color:var(--muted);font-size:.8em}
+.phase-tag{display:inline-block;font-size:.65em;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:4px}
+.phase-plan{background:rgba(16,185,129,.15);color:var(--green)}.phase-exec{background:rgba(245,158,11,.15);color:var(--amber)}.phase-not{background:rgba(148,163,184,.1);color:var(--muted)}
+.nav-sub{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 20px;padding:10px 14px;background:var(--card);border-radius:8px;border:1px solid var(--border)}
+.nav-sub a{font-size:.78em;color:var(--muted);padding:3px 8px;border-radius:4px;transition:.2s;white-space:nowrap}
+.nav-sub a:hover,.nav-sub a.active{color:var(--white);background:var(--surface);text-decoration:none}
+.doc-content{max-width:900px;margin:0 auto;padding:16px 0}
+.doc-content h1{font-size:1.7em;font-weight:800;color:var(--white);margin:28px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.doc-content h2{font-size:1.3em;font-weight:700;color:var(--accent);margin:24px 0 10px}
+.doc-content h3{font-size:1.1em;font-weight:600;color:var(--accent2);margin:18px 0 8px}
+.doc-content p{margin:6px 0;line-height:1.65}.doc-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.83em}
+.doc-content th{background:var(--surface);color:var(--accent);text-align:left;padding:8px 10px;font-weight:600;border:1px solid var(--border)}
+.doc-content td{padding:7px 10px;border:1px solid var(--border);vertical-align:top}
+.doc-content tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.doc-content ul,.doc-content ol{margin:6px 0 6px 20px}.doc-content li{margin:3px 0;line-height:1.55}
+.doc-content strong{color:var(--white)}.doc-content em{color:var(--muted)}
+footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px}
+footer a{color:var(--accent2)}
+@media(max-width:768px){.stats{gap:14px}.stat .num{font-size:1.2em}nav .links a{font-size:10px;padding:3px 5px}.hero h1{font-size:1.5em}}
+
+.article{max-width:780px;margin:0 auto;padding:20px 0}
+.article h1{font-size:2em;font-weight:800;color:var(--white);margin:0 0 16px;line-height:1.25}
+.article .byline{color:var(--muted);font-size:.88em;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.article h2{font-size:1.4em;font-weight:700;color:var(--accent);margin:32px 0 14px}
+.article h3{font-size:1.15em;font-weight:600;color:var(--accent2);margin:24px 0 10px}
+.article p{margin:12px 0;line-height:1.75;font-size:1.02em}
+.article strong{color:var(--white)}
+.article em{color:var(--muted)}
+.article ul,.article ol{margin:12px 0 12px 28px}.article li{margin:6px 0;line-height:1.65}
+.article blockquote{border-left:3px solid var(--accent);padding:12px 20px;margin:20px 0;background:var(--card);border-radius:0 8px 8px 0;font-style:italic;color:var(--muted)}
+.article table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.88em}
+.article th{background:var(--surface);color:var(--accent);text-align:left;padding:10px 14px;font-weight:600;border:1px solid var(--border)}
+.article td{padding:10px 14px;border:1px solid var(--border)}
+.article .cta{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:12px 28px;border-radius:8px;margin:20px 0;font-size:.95em}
+.article .cta:hover{opacity:.9;text-decoration:none}
+.article hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:24px 0}
+.related a{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;transition:.2s;display:block;color:var(--white);font-weight:600;font-size:.9em}
+.related a:hover{border-color:var(--accent);text-decoration:none}
+</style></head><body><nav><div class="inner"><a href="index.html" class="brand">🏃 Race Start Warmth GTM</a><div class="links"><a href="index.html" class="">Dashboard</a><a href="executive-summary.html" class="">Exec Summary</a><a href="financials.html" class="">Financials</a><a href="projections.html" class="">Projections</a><a href="action-plan.html" class="">Action Plan</a><a href="all-tasks.html" class="">All Tasks</a><a href="gaps.html" class="">Gaps</a><a href="content.html" class="active">Content</a><a href="shopify.html">Shopify</a><a href="files.html" class="">Files</a><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" class="cc-link" target="_blank">🏠 Command Center</a></div></div></nav><div class="container"><div class="article" style="padding-top:36px">
+    <a href="content.html" class="back">← Content Library</a>
+    <h1>Compostable vs. Biodegradable: What Runners Should Know</h1>
+    <div class="byline">Target keyword: "compostable vs biodegradable" · ~1,800 words · <a href="sub-p9c.html">Environmental Claims (P9C)</a></div>
+
+    <p>You see both words on product labels. You assume they mean the same thing. They don't — and the difference matters more than you think.</p>
+    <p><strong>"Biodegradable"</strong> means: the material will eventually break down through natural biological processes. Eventually. That could be 12 weeks. Or 500 years. The word has no legally defined timeframe. A LDPE garbage bag is technically "biodegradable" — it just takes five centuries.</p>
+    <p><strong>"Compostable"</strong> means: the material breaks down into usable compost (soil-enriching humus) within a specific timeframe under specific conditions, leaving no toxic residue. The timeframe and conditions are defined by international standards — ASTM D6400 in the US, EN 13432 in Europe.</p>
+
+    <hr>
+
+    <h2>The FTC's Position</h2>
+    <p>The Federal Trade Commission's Green Guides — the regulatory framework for environmental marketing claims in the US — draws a hard line on both terms.</p>
+    <p><strong>On "biodegradable":</strong> the FTC says you shouldn't claim a product is biodegradable unless the entire product will decompose within "a reasonably short period" after customary disposal. The FTC considers "reasonably short" to be one year or less. A PLA-based product in a landfill? 100+ years. That's not "reasonably short." The FTC has fined companies $100K–$1M+ for unsubstantiated biodegradable claims.</p>
+    <p><strong>On "compostable":</strong> the FTC says you can claim a product is compostable if it breaks down in a safe and timely manner in an appropriate composting facility. But — and this is critical — if the product only composts in a commercial facility (not in a backyard compost bin), the claim must be qualified: "compostable in commercial composting facilities."</p>
+    <p>An unqualified "compostable" on your product label implies it composts anywhere, including a home backyard pile. If it doesn't — and most certified compostable products don't — that unqualified claim is deceptive under FTC rules.</p>
+
+    <h2>What BPI Certification Actually Tests</h2>
+    <p>BPI (Biodegradable Products Institute) certification is the gold standard for compostability claims in the US market. When a product carries the BPI logo, it means the product has passed three rigorous laboratory tests under ASTM D6400:</p>
+    <ol>
+    <li><strong>Biodegradation:</strong> at least 60% of the product's organic carbon must convert to CO₂ within 180 days at 58°C (136°F) — the temperature maintained inside a commercial composting facility</li>
+    <li><strong>Disintegration:</strong> at least 90% of the product must physically break apart and pass through a 2mm sieve after 84 days of composting</li>
+    <li><strong>Ecotoxicity:</strong> the resulting compost must support plant growth at 90% or better compared to control compost — proving the material doesn't leave toxic residue in the soil</li>
+    </ol>
+    <p>These tests take 6–9 months to complete. They cost $5,000–$15,000. They require an accredited laboratory (OWS, RISE, or TUV Austria). And they must be conducted on the <strong>finished assembled product</strong> — not just the raw materials.</p>
+    <p>This last point is frequently overlooked. A NatureFlex film may have its own compostability certificate. A PLA spunbond may have its own certificate. But the assembled poncho — with adhesive, ink, and all components bonded together — must be independently tested as a whole. The adhesive alone could compromise compostability. BPI certification confirms the entire product, not just its ingredients.</p>
+
+    <h2>Why "Biodegradable" Is the #1 Greenwashing Trigger</h2>
+    <p>The word "biodegradable" has become so overused and so misleading that it's essentially a regulatory red flag. Here's why:</p>
+    <ul>
+    <li>Every material on Earth is technically biodegradable given enough time — including steel, glass, and concrete. The word communicates nothing specific.</li>
+    <li>Companies use it to imply environmental benefit without substantiation. "Biodegradable garbage bags" are still LDPE that takes 500+ years in a landfill. The claim is technically true and functionally meaningless.</li>
+    <li>The FTC has taken enforcement action against multiple companies for unsubstantiated biodegradable claims, including penalties exceeding $1 million.</li>
+    <li>California, Washington, Oregon, and Colorado have enacted state-level labeling laws that restrict or require qualification of biodegradable claims.</li>
+    </ul>
+    <p>For runners evaluating race-day products: if a product says "biodegradable" without specifying conditions, timeframe, and certification — treat the claim with skepticism. If it says "compostable" without "at commercial composting facilities" — ask why the qualification is missing.</p>
+
+    <h2>The Practical Difference for Race Day</h2>
+
+    <table>
+    <tr><th>Attribute</th><th>LDPE Garbage Bag ("biodegradable")</th><th>BPI-Certified Poncho ("compostable")</th></tr>
+    <tr><td>Decomposition time</td><td>500–1,000 years (landfill)</td><td>12–24 weeks (commercial facility)</td></tr>
+    <tr><td>End product</td><td>Microplastics</td><td>Usable compost (soil)</td></tr>
+    <tr><td>Certification</td><td>None</td><td>BPI / ASTM D6400</td></tr>
+    <tr><td>FTC compliance</td><td>Risky — "biodegradable" claims questioned</td><td>Compliant — qualified "compostable" claims</td></tr>
+    <tr><td>Composting infrastructure</td><td>Not applicable — goes to landfill</td><td>Requires commercial composting facility</td></tr>
+    <tr><td>Environmental impact</td><td>Persistent pollution for centuries</td><td>Returns to soil in weeks</td></tr>
+    </table>
+
+    <p>The difference isn't subtle. One creates a problem that lasts five centuries. The other creates compost that enriches soil within a single race season.</p>
+
+    <h2>What This Means for Your Next Race</h2>
+    <p>If you're a runner who cares about the environmental impact of your race participation, here's the practical guidance:</p>
+    <ol>
+    <li><strong>Skip the garbage bag.</strong> It's free, it works for 30 minutes, and it will outlast you by 499 years.</li>
+    <li><strong>Look for BPI certification.</strong> The BPI logo on a product means it has been independently tested and verified to compost under commercial conditions. No logo, no verification.</li>
+    <li><strong>Check for the qualification.</strong> "Compostable at commercial composting facilities" is honest. "Compostable" without qualification may be misleading.</li>
+    <li><strong>Ask your race director.</strong> If your race distributes Mylar blankets or garbage bags at the start line, ask: "Is there a compostable option?" Race directors respond to runner demand.</li>
+    </ol>
+
+    <hr>
+    <p><em>For the full FTC Green Guides review and claims compliance framework, see <a href="sub-p9c.html">P9C: Environmental Claims Compliance</a>. For BPI certification pathway details, see <a href="sub-p2d.html">P2D: Sustainability Verification</a>.</em></p>
+    <div class="related"><a href="article-startline-waste.html">📖 Start-Line Waste Problem →</a><a href="article-bpi-certification.html">📖 Why BPI Certification Matters →</a><a href="article-composting-at-races.html">📖 How Composting Works →</a></div>
+    </div></div><footer style="text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px">Sustainable Race-Start Warmth Poncho — GTM Project · 60 Subprojects · 391 Tasks · ~120K Words · April 2026<br><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" style="color:#3b82f6">← Retail Ventures Command Center</a> · <a href="index.html" style="color:#10b981">Project Home</a></footer></body></html>

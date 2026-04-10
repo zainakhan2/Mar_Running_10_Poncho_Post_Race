@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAQ Page Copy</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0e1a;--surface:#111827;--card:#1a2332;--border:#2a3a4e;--accent:#10b981;--accent2:#3b82f6;--text:#e2e8f0;--muted:#94a3b8;--white:#fff;--red:#ef4444;--amber:#f59e0b;--green:#10b981}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+nav .inner{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:8px}
+nav .brand{font-weight:700;font-size:14px;color:var(--accent);white-space:nowrap}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--muted);font-size:12px;padding:4px 8px;border-radius:6px;transition:.2s;white-space:nowrap}
+nav .links a:hover,nav .links a.active{color:var(--white);background:var(--card);text-decoration:none}
+nav .links a.cc-link{color:var(--accent2);border:1px solid var(--accent2);font-weight:600}
+nav .links a.cc-link:hover{background:var(--accent2);color:var(--white)}
+.hero{padding:50px 0 30px;text-align:center}
+.hero h1{font-size:2.2em;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05em;max-width:700px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:28px;padding:20px 0;flex-wrap:wrap}
+.stat{text-align:center}.stat .num{font-size:1.7em;font-weight:800;color:var(--white)}.stat .label{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;gap:16px;margin:24px 0}.grid-2{grid-template-columns:repeat(auto-fill,minmax(350px,1fr))}.grid-3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:.2s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.card h3{font-size:1.05em;margin-bottom:6px;color:var(--white)}.card p{color:var(--muted);font-size:.88em}
+.badge{display:inline-block;background:var(--accent);color:var(--bg);font-size:.65em;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.badge-amber{background:var(--amber)}.badge-blue{background:var(--accent2)}
+.card .meta{font-size:.78em;color:var(--muted);margin-top:10px}
+.section{padding:32px 0}.section h2{font-size:1.5em;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.83em;margin:16px 0}
+th{background:var(--surface);color:var(--accent);text-align:left;padding:10px 12px;font-weight:600;position:sticky;top:48px}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}tr:hover td{background:rgba(16,185,129,.04)}
+.progress{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress .bar{height:100%;border-radius:3px}
+.back{display:inline-block;color:var(--muted);font-size:.88em;margin-bottom:16px}.back:hover{color:var(--accent)}
+.dl-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:8px 0;transition:.2s}
+.dl-card:hover{border-color:var(--accent);text-decoration:none}.dl-card .icon{font-size:1.8em}.dl-card .info h4{color:var(--white);margin-bottom:2px;font-size:.95em}.dl-card .info p{color:var(--muted);font-size:.8em}
+.phase-tag{display:inline-block;font-size:.65em;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:4px}
+.phase-plan{background:rgba(16,185,129,.15);color:var(--green)}.phase-exec{background:rgba(245,158,11,.15);color:var(--amber)}.phase-not{background:rgba(148,163,184,.1);color:var(--muted)}
+.nav-sub{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 20px;padding:10px 14px;background:var(--card);border-radius:8px;border:1px solid var(--border)}
+.nav-sub a{font-size:.78em;color:var(--muted);padding:3px 8px;border-radius:4px;transition:.2s;white-space:nowrap}
+.nav-sub a:hover,.nav-sub a.active{color:var(--white);background:var(--surface);text-decoration:none}
+.doc-content{max-width:900px;margin:0 auto;padding:16px 0}
+.doc-content h1{font-size:1.7em;font-weight:800;color:var(--white);margin:28px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.doc-content h2{font-size:1.3em;font-weight:700;color:var(--accent);margin:24px 0 10px}
+.doc-content h3{font-size:1.1em;font-weight:600;color:var(--accent2);margin:18px 0 8px}
+.doc-content p{margin:6px 0;line-height:1.65}.doc-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.83em}
+.doc-content th{background:var(--surface);color:var(--accent);text-align:left;padding:8px 10px;font-weight:600;border:1px solid var(--border)}
+.doc-content td{padding:7px 10px;border:1px solid var(--border);vertical-align:top}
+.doc-content tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.doc-content ul,.doc-content ol{margin:6px 0 6px 20px}.doc-content li{margin:3px 0;line-height:1.55}
+.doc-content strong{color:var(--white)}.doc-content em{color:var(--muted)}
+footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px}
+footer a{color:var(--accent2)}
+@media(max-width:768px){.stats{gap:14px}.stat .num{font-size:1.2em}nav .links a{font-size:10px;padding:3px 5px}.hero h1{font-size:1.5em}}
+
+.shopify-preview{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin:20px 0}
+.shopify-preview h3{color:var(--accent);margin-bottom:12px;font-size:1.1em}
+.copy-block{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin:12px 0;font-family:'Inter',sans-serif;line-height:1.7;font-size:.95em}
+.copy-block h1,.copy-block h2,.copy-block h3{color:var(--white);margin:16px 0 8px}
+.copy-block h1{font-size:1.5em}.copy-block h2{font-size:1.2em;color:var(--accent)}.copy-block h3{font-size:1.05em;color:var(--accent2)}
+.copy-block p{margin:8px 0}.copy-block ul,.copy-block ol{margin:8px 0 8px 24px}.copy-block li{margin:4px 0}
+.copy-block strong{color:var(--white)}.copy-block em{color:var(--muted)}
+.copy-label{display:inline-block;background:var(--accent);color:var(--bg);font-size:.7em;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.copy-note{font-size:.82em;color:var(--muted);font-style:italic;margin:8px 0;padding:8px 12px;border-left:3px solid var(--border)}
+.page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:20px 0}
+.page-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;transition:.2s;display:block;color:var(--white)}
+.page-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.page-card h4{font-size:.95em;margin-bottom:4px}.page-card p{font-size:.82em;color:var(--muted)}
+</style></head><body><nav><div class="inner"><a href="index.html" class="brand">🏃 Race Start Warmth GTM</a><div class="links"><a href="index.html" class="">Dashboard</a><a href="executive-summary.html" class="">Exec Summary</a><a href="financials.html" class="">Financials</a><a href="projections.html" class="">Projections</a><a href="action-plan.html" class="">Action Plan</a><a href="all-tasks.html" class="">All Tasks</a><a href="gaps.html" class="">Gaps</a><a href="content.html" class="active">Content</a><a href="shopify.html">Shopify</a><a href="files.html" class="">Files</a><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" class="cc-link" target="_blank">🏠 Command Center</a></div></div></nav><div class="container"><div style="padding-top:36px">
+    <a href="shopify.html" class="back">← All Shopify Pages</a>
+    <h1 style="font-size:1.7em;font-weight:800;margin-bottom:6px">❓ FAQ Page Copy</h1>
+    <p style="color:var(--muted);margin-bottom:24px">15 questions. Paste into Shopify Pages or an FAQ app. Source: <a href="sub-p6b.html">P6B</a>, <a href="sub-p9c.html">P9C</a>, <a href="sub-p4d.html">P4D</a>.</p>
+
+    <div class="copy-block">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Product</h3>
+    <p><strong>How warm is the poncho?</strong><br>The metallized cellulose lining reflects body heat, keeping you 8–12°F warmer than bare skin at 40°F. It provides comparable warmth to a garbage bag or Mylar blanket but is BPI-certified compostable.</p>
+    <p><strong>What size does it come in?</strong><br>One size fits XS–XXL. Dimensions: 55″ wide × 34″ long body with a 14″ elastic hood. The oversized design accommodates race-day layers underneath.</p>
+    <p><strong>How does the tear-away work?</strong><br>Laser-perforated seams with pull tabs at the neckline. Grab the tab and pull — the poncho tears cleanly in under 3 seconds. Tested with cold hands, gloved hands, and at temperatures down to 30°F.</p>
+    <p><strong>Is it waterproof?</strong><br>Water-resistant for light rain and drizzle (20 minutes). The NatureFlex film repels light moisture. It is not designed for heavy rain — for that, use a dedicated rain shell over the poncho.</p>
+    <p><strong>What is it made of?</strong><br>NatureFlex™ NM metallized cellulose film (plant-based, from sustainably managed forests) + PLA spunbond nonwoven (corn-based bioplastic). Both materials are BPI-certified compostable to ASTM D6400.</p>
+
+    <h3>Composting</h3>
+    <p><strong>Is it really compostable?</strong><br>Yes — BPI-certified to ASTM D6400 standards. Independently tested: 60%+ biodegradation in 180 days, 90%+ disintegration in 84 days, and ecotoxicity testing confirms safe compost output. Certificate available at <a href="sub-p2d.html">P2D</a>.</p>
+    <p><strong>Can I compost it in my backyard?</strong><br>No. The poncho requires commercial composting conditions (sustained temperatures of 58°C / 136°F). Home backyard composting does not reach these temperatures. It must be processed at a commercial composting facility.</p>
+    <p><strong>What happens if it goes to landfill?</strong><br>In landfill conditions (anaerobic, no sustained heat), the poncho will degrade very slowly — similar to conventional plastics. This is why we coordinate composting collection at race events. The product's environmental benefit depends on reaching a commercial composting facility.</p>
+    <p><strong>How do you handle composting at races?</strong><br>We provide: collection bins at the start line, volunteer instructions, composting facility coordination in the race city, and a post-race verification report confirming the weight composted. Full details: <a href="sub-p4d.html">P4D Composting Partner Network</a>.</p>
+
+    <h3>Ordering & Shipping</h3>
+    <p><strong>How fast does it ship?</strong><br>Standard shipping: 2–5 business days (USPS First Class). Orders placed before 2 PM ET ship same day. Free shipping on orders $25+ (3-pack and above).</p>
+    <p><strong>Can I return it?</strong><br>Unused, unopened ponchos may be returned within 30 days for a full refund. See our <a href="shopify-returns.html">Return Policy</a> for details.</p>
+    <p><strong>Do you ship internationally?</strong><br>Currently US domestic only. Canada and international shipping planned for Year 2.</p>
+
+    <h3>Race Directors</h3>
+    <p><strong>I'm a race director. How do I order?</strong><br>Visit our <a href="sub-p6b.html">Race Director page</a> or email us directly. We offer: custom co-branding with your race logo, volume pricing from $3.50/unit, composting logistics included, and 500-unit minimum orders. Free sample kits available.</p>
+    <p><strong>Can I put my race logo on the ponchos?</strong><br>Yes — we offer co-branded ponchos with your race logo + sponsor logos. 2-color printing on the back panel (14″×18″) and chest (6″×8″). Co-brand orders require 500-unit minimum and 6-week lead time. See <a href="sub-p3c.html">P3C Co-Branding System</a>.</p>
+
+    <h3>Sustainability</h3>
+    <p><strong>What certifications do you have?</strong><br>BPI Certified (ASTM D6400 for compostable plastics). 1% for the Planet member. Green Sports Alliance affiliate. Patent Pending on tear-away design. Details: <a href="sub-p9c.html">P9C Environmental Claims</a>.</p>
+    </div>
+    </div></div><footer style="text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px">Sustainable Race-Start Warmth Poncho — GTM Project<br><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" style="color:#3b82f6">← Command Center</a> · <a href="index.html" style="color:#10b981">Project Home</a></footer></body></html>

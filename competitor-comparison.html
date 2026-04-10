@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Competitor Comparison</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0e1a;--surface:#111827;--card:#1a2332;--border:#2a3a4e;--accent:#10b981;--accent2:#3b82f6;--text:#e2e8f0;--muted:#94a3b8;--white:#fff;--red:#ef4444;--amber:#f59e0b;--green:#10b981}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+nav .inner{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:8px}
+nav .brand{font-weight:700;font-size:14px;color:var(--accent);white-space:nowrap}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--muted);font-size:12px;padding:4px 8px;border-radius:6px;transition:.2s;white-space:nowrap}
+nav .links a:hover,nav .links a.active{color:var(--white);background:var(--card);text-decoration:none}
+nav .links a.cc-link{color:var(--accent2);border:1px solid var(--accent2);font-weight:600}
+nav .links a.cc-link:hover{background:var(--accent2);color:var(--white)}
+.hero{padding:50px 0 30px;text-align:center}
+.hero h1{font-size:2.2em;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05em;max-width:700px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:28px;padding:20px 0;flex-wrap:wrap}
+.stat{text-align:center}.stat .num{font-size:1.7em;font-weight:800;color:var(--white)}.stat .label{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;gap:16px;margin:24px 0}.grid-2{grid-template-columns:repeat(auto-fill,minmax(350px,1fr))}.grid-3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:.2s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.card h3{font-size:1.05em;margin-bottom:6px;color:var(--white)}.card p{color:var(--muted);font-size:.88em}
+.badge{display:inline-block;background:var(--accent);color:var(--bg);font-size:.65em;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.badge-amber{background:var(--amber)}.badge-blue{background:var(--accent2)}
+.card .meta{font-size:.78em;color:var(--muted);margin-top:10px}
+.section{padding:32px 0}.section h2{font-size:1.5em;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.83em;margin:16px 0}
+th{background:var(--surface);color:var(--accent);text-align:left;padding:10px 12px;font-weight:600;position:sticky;top:48px}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}tr:hover td{background:rgba(16,185,129,.04)}
+.progress{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress .bar{height:100%;border-radius:3px}
+.back{display:inline-block;color:var(--muted);font-size:.88em;margin-bottom:16px}.back:hover{color:var(--accent)}
+.dl-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:8px 0;transition:.2s}
+.dl-card:hover{border-color:var(--accent);text-decoration:none}.dl-card .icon{font-size:1.8em}.dl-card .info h4{color:var(--white);margin-bottom:2px;font-size:.95em}.dl-card .info p{color:var(--muted);font-size:.8em}
+.phase-tag{display:inline-block;font-size:.65em;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:4px}
+.phase-plan{background:rgba(16,185,129,.15);color:var(--green)}.phase-exec{background:rgba(245,158,11,.15);color:var(--amber)}.phase-not{background:rgba(148,163,184,.1);color:var(--muted)}
+.nav-sub{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 20px;padding:10px 14px;background:var(--card);border-radius:8px;border:1px solid var(--border)}
+.nav-sub a{font-size:.78em;color:var(--muted);padding:3px 8px;border-radius:4px;transition:.2s;white-space:nowrap}
+.nav-sub a:hover,.nav-sub a.active{color:var(--white);background:var(--surface);text-decoration:none}
+.doc-content{max-width:900px;margin:0 auto;padding:16px 0}
+.doc-content h1{font-size:1.7em;font-weight:800;color:var(--white);margin:28px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.doc-content h2{font-size:1.3em;font-weight:700;color:var(--accent);margin:24px 0 10px}
+.doc-content h3{font-size:1.1em;font-weight:600;color:var(--accent2);margin:18px 0 8px}
+.doc-content p{margin:6px 0;line-height:1.65}.doc-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.83em}
+.doc-content th{background:var(--surface);color:var(--accent);text-align:left;padding:8px 10px;font-weight:600;border:1px solid var(--border)}
+.doc-content td{padding:7px 10px;border:1px solid var(--border);vertical-align:top}
+.doc-content tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.doc-content ul,.doc-content ol{margin:6px 0 6px 20px}.doc-content li{margin:3px 0;line-height:1.55}
+.doc-content strong{color:var(--white)}.doc-content em{color:var(--muted)}
+footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px}
+footer a{color:var(--accent2)}
+@media(max-width:768px){.stats{gap:14px}.stat .num{font-size:1.2em}nav .links a{font-size:10px;padding:3px 5px}.hero h1{font-size:1.5em}}
+
+.tool-container{max-width:900px;margin:0 auto;padding:20px 0}
+.input-group{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}
+.input-group label{font-size:.85em;color:var(--muted);display:block;margin-bottom:4px}
+.input-group input,.input-group select{background:var(--surface);border:1px solid var(--border);color:var(--white);padding:10px 14px;border-radius:8px;font-size:1em;width:180px}
+.input-group input:focus,.input-group select:focus{outline:none;border-color:var(--accent)}
+.calc-btn{background:var(--accent);color:var(--bg);border:none;padding:10px 24px;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95em}
+.calc-btn:hover{opacity:.9}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:20px 0}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
+.result-card .val{font-size:1.8em;font-weight:800;color:var(--accent);margin:4px 0}
+.result-card .lbl{font-size:.78em;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.chart-bar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.chart-bar .bar-fill{height:24px;border-radius:4px;transition:width .6s}
+.chart-bar .bar-label{font-size:.82em;color:var(--muted);min-width:120px}
+.chart-bar .bar-val{font-size:.82em;color:var(--white);font-weight:600;min-width:80px;text-align:right}
+.slide{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;margin:16px 0}
+.slide-num{display:inline-block;background:var(--accent);color:var(--bg);font-size:.7em;font-weight:700;padding:2px 10px;border-radius:4px;margin-bottom:10px}
+.slide h3{font-size:1.15em;margin-bottom:10px;color:var(--white)}.slide p{color:var(--muted);font-size:.9em;margin:6px 0}
+.email-preview{background:var(--surface);border:1px solid var(--border);border-radius:8px;margin:12px 0;overflow:hidden}
+.email-header{background:#2D6A4F;padding:14px 20px;text-align:center}
+.email-header img{height:24px}.email-header .brand-text{color:white;font-weight:700;font-size:1.1em}
+.email-body{padding:20px;background:#F5F2EB;color:#2B2D2F;font-family:Inter,sans-serif}
+.email-body h2{color:#2D6A4F;margin:12px 0 8px;font-size:1.2em}.email-body p{margin:6px 0;font-size:.9em;line-height:1.6}
+.email-cta{display:inline-block;background:#2D6A4F;color:white;padding:10px 24px;border-radius:6px;font-weight:700;margin:12px 0;font-size:.9em}
+.email-footer{padding:12px 20px;background:#e8e5df;text-align:center;font-size:.75em;color:#666}
+.flow-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.flow-card h3{color:var(--accent);margin-bottom:12px}
+.map-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 2px}
+.comp-table th{background:var(--accent);color:var(--bg)}.comp-table td{padding:10px 14px}
+.comp-winner{background:rgba(16,185,129,.12);font-weight:600;color:var(--accent)}
+.manifesto{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin:28px 0}
+.manifesto h3{color:var(--accent);font-size:1.2em;margin:20px 0 10px}
+.manifesto p{color:var(--muted);line-height:1.7;margin:8px 0}
+.manifesto .thesis{font-size:1.15em;color:var(--text);border-left:3px solid var(--accent);padding-left:16px;margin:16px 0}
+.manifesto .pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
+.manifesto .pillar{background:var(--surface);border-radius:8px;padding:16px}.manifesto .pillar h4{color:var(--white);margin-bottom:6px;font-size:.95em}
+.manifesto .pillar p{font-size:.85em}
+</style></head><body><nav><div class="inner"><a href="index.html" class="brand">🏃 Race Start Warmth GTM</a><div class="links"><a href="index.html" class="">Dashboard</a><a href="executive-summary.html" class="">Exec Summary</a><a href="financials.html" class="">Financials</a><a href="projections.html" class="">Projections</a><a href="action-plan.html" class="">Action Plan</a><a href="all-tasks.html" class="">All Tasks</a><a href="gaps.html" class="">Gaps</a><a href="content.html" class="">Content</a><a href="shopify.html" class="">Shopify</a><a href="files.html" class="">Files</a><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" class="cc-link" target="_blank">🏠 Command Center</a></div></div></nav><div class="container"><div style="padding-top:36px"><a href="index.html" class="back">← Dashboard</a>
+    <h1 style="font-size:1.8em;font-weight:800;margin-bottom:6px">⚔️ Competitor Comparison Tool</h1>
+    <p style="color:var(--muted);margin-bottom:20px">Our poncho vs. every alternative on 10 dimensions. Source: <a href="sub-p0b.html">P0B Competitive Landscape</a>.</p>
+    <div style="overflow-x:auto"><table class="comp-table">
+    <tr><th>Dimension</th><th>🗑️ Garbage Bag</th><th>🔶 Heatsheets Mylar</th><th>👕 Donated Clothing</th><th style="background:var(--accent);color:var(--bg)">♻️ Our Poncho</th></tr>
+    <tr><td><strong>Cost (B2B)</strong></td><td class="comp-winner">$0 (runner brings own)</td><td>$1.43–$4.55/unit</td><td>$0 (donated)</td><td>$3.50–$5.00/unit</td></tr>
+    <tr><td><strong>Warmth</strong></td><td>Minimal (wind block only)</td><td>Good (heat reflection)</td><td>Good (insulation)</td><td class="comp-winner">Good (8–12°F warmer, metallized + wind block)</td></tr>
+    <tr><td><strong>Compostable</strong></td><td>❌ No (500+ years landfill)</td><td>❌ No (PET/aluminum)</td><td>❌ No (textile waste)</td><td class="comp-winner">✅ Yes — BPI certified, 12–24 weeks</td></tr>
+    <tr><td><strong>Certification</strong></td><td>None</td><td>None</td><td>None</td><td class="comp-winner">BPI (ASTM D6400) + Patent Pending</td></tr>
+    <tr><td><strong>Composting Logistics</strong></td><td>N/A — landfill</td><td>N/A — landfill</td><td>Partial (donation sorting)</td><td class="comp-winner">✅ Full: bins + facility + verification</td></tr>
+    <tr><td><strong>Tear-Away Removal</strong></td><td>Tear manually (messy)</td><td>Unwrap (crinkly, loud)</td><td>Pull overhead (slow)</td><td class="comp-winner">3-second laser-perforated tear-away</td></tr>
+    <tr><td><strong>Co-Branding</strong></td><td>❌ Not possible</td><td>❌ Limited</td><td>❌ Not possible</td><td class="comp-winner">✅ 2-color race + sponsor logos</td></tr>
+    <tr><td><strong>Sustainability Story</strong></td><td>❌ Actively negative</td><td>❌ Recyclable but rarely recycled</td><td>Neutral (reuse narrative)</td><td class="comp-winner">✅ "Zero waste start to finish"</td></tr>
+    <tr><td><strong>Sponsor Activation</strong></td><td>❌ No branding surface</td><td>❌ Minimal</td><td>❌ No branding</td><td class="comp-winner">✅ Visible, photographed, branded</td></tr>
+    <tr><td><strong>Runner Experience</strong></td><td>Low (embarrassing, loud)</td><td>Medium (effective but crinkly)</td><td>Medium (familiar but bulky)</td><td class="comp-winner">High (designed for purpose, warm, easy removal)</td></tr>
+    </table></div>
+    <div style="margin-top:20px;padding:16px;background:var(--card);border-radius:8px;border:1px solid var(--border)">
+        <p style="color:var(--muted);font-size:.88em"><strong style="color:var(--white)">Summary:</strong> Our poncho wins 8 of 10 dimensions. Garbage bags win on cost ($0) only. No competitor matches: BPI certification + composting logistics + co-branding + tear-away design in a single product.</p>
+    </div></div></div><footer style="text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px">Sustainable Race-Start Warmth Poncho — GTM Project · 95+ Pages · 391 Tasks · ~120K Words<br><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" style="color:#3b82f6">← Command Center</a> · <a href="index.html" style="color:#10b981">Project Home</a></footer></body></html>

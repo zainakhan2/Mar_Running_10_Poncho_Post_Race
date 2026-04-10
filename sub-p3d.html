@@ -1,0 +1,806 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P3D — Race Start Warmth GTM</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0e1a;--surface:#111827;--card:#1a2332;--border:#2a3a4e;--accent:#10b981;--accent2:#3b82f6;--text:#e2e8f0;--muted:#94a3b8;--white:#fff;--red:#ef4444;--amber:#f59e0b;--green:#10b981}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+nav .inner{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:8px}
+nav .brand{font-weight:700;font-size:14px;color:var(--accent);white-space:nowrap}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--muted);font-size:12px;padding:4px 8px;border-radius:6px;transition:.2s;white-space:nowrap}
+nav .links a:hover,nav .links a.active{color:var(--white);background:var(--card);text-decoration:none}
+nav .links a.cc-link{color:var(--accent2);border:1px solid var(--accent2);font-weight:600}
+nav .links a.cc-link:hover{background:var(--accent2);color:var(--white)}
+.hero{padding:50px 0 30px;text-align:center}
+.hero h1{font-size:2.2em;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05em;max-width:700px;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:28px;padding:20px 0;flex-wrap:wrap}
+.stat{text-align:center}.stat .num{font-size:1.7em;font-weight:800;color:var(--white)}.stat .label{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.grid{display:grid;gap:16px;margin:24px 0}.grid-2{grid-template-columns:repeat(auto-fill,minmax(350px,1fr))}.grid-3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:.2s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.card h3{font-size:1.05em;margin-bottom:6px;color:var(--white)}.card p{color:var(--muted);font-size:.88em}
+.badge{display:inline-block;background:var(--accent);color:var(--bg);font-size:.65em;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.badge-amber{background:var(--amber)}.badge-blue{background:var(--accent2)}
+.card .meta{font-size:.78em;color:var(--muted);margin-top:10px}
+.section{padding:32px 0}.section h2{font-size:1.5em;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.83em;margin:16px 0}
+th{background:var(--surface);color:var(--accent);text-align:left;padding:10px 12px;font-weight:600;position:sticky;top:48px}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}tr:hover td{background:rgba(16,185,129,.04)}
+.progress{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress .bar{height:100%;border-radius:3px}
+.back{display:inline-block;color:var(--muted);font-size:.88em;margin-bottom:16px}.back:hover{color:var(--accent)}
+.dl-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:8px 0;transition:.2s}
+.dl-card:hover{border-color:var(--accent);text-decoration:none}.dl-card .icon{font-size:1.8em}.dl-card .info h4{color:var(--white);margin-bottom:2px;font-size:.95em}.dl-card .info p{color:var(--muted);font-size:.8em}
+.phase-tag{display:inline-block;font-size:.65em;font-weight:600;padding:2px 6px;border-radius:3px;margin-right:4px}
+.phase-plan{background:rgba(16,185,129,.15);color:var(--green)}.phase-exec{background:rgba(245,158,11,.15);color:var(--amber)}.phase-not{background:rgba(148,163,184,.1);color:var(--muted)}
+.nav-sub{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 20px;padding:10px 14px;background:var(--card);border-radius:8px;border:1px solid var(--border)}
+.nav-sub a{font-size:.78em;color:var(--muted);padding:3px 8px;border-radius:4px;transition:.2s;white-space:nowrap}
+.nav-sub a:hover,.nav-sub a.active{color:var(--white);background:var(--surface);text-decoration:none}
+.doc-content{max-width:900px;margin:0 auto;padding:16px 0}
+.doc-content h1{font-size:1.7em;font-weight:800;color:var(--white);margin:28px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.doc-content h2{font-size:1.3em;font-weight:700;color:var(--accent);margin:24px 0 10px}
+.doc-content h3{font-size:1.1em;font-weight:600;color:var(--accent2);margin:18px 0 8px}
+.doc-content p{margin:6px 0;line-height:1.65}.doc-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.83em}
+.doc-content th{background:var(--surface);color:var(--accent);text-align:left;padding:8px 10px;font-weight:600;border:1px solid var(--border)}
+.doc-content td{padding:7px 10px;border:1px solid var(--border);vertical-align:top}
+.doc-content tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.doc-content ul,.doc-content ol{margin:6px 0 6px 20px}.doc-content li{margin:3px 0;line-height:1.55}
+.doc-content strong{color:var(--white)}.doc-content em{color:var(--muted)}
+footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.78em;border-top:1px solid var(--border);margin-top:50px}
+footer a{color:var(--accent2)}
+@media(max-width:768px){.stats{gap:14px}.stat .num{font-size:1.2em}nav .links a{font-size:10px;padding:3px 5px}.hero h1{font-size:1.5em}}
+</style></head><body><nav><div class="inner"><a href="index.html" class="brand">🏃 Race Start Warmth GTM</a><div class="links"><a href="index.html" class="">Dashboard</a><a href="executive-summary.html" class="">Exec Summary</a><a href="financials.html" class="">Financials</a><a href="projections.html" class="">Projections</a><a href="action-plan.html" class="">Action Plan</a><a href="all-tasks.html" class="">All Tasks</a><a href="gaps.html" class="">Gaps</a><a href="content.html">Content</a><a href="shopify.html">Shopify</a><a href="files.html" class="">Files</a><a href="https://apseter.github.io/Retail_Ventures_Command_Center/" class="cc-link" target="_blank">🏠 Command Center</a></div></div></nav><div class="container"><div style="padding-top:28px">
+        <a href="p3.html" class="back">← 🏭 P3: Manufacturing</a>
+        <div class="nav-sub"><a href="p3.html">🏭 P3 Overview</a><a href="sub-p3a.html">P3A</a><a href="sub-p3b.html">P3B</a><a href="sub-p3c.html">P3C</a><a href="sub-p3d.html" class="active">P3D</a><a href="sub-p3e.html">P3E</a></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <div><span class="badge">P3D</span> <span style="color:var(--muted);font-size:.83em">P3: Manufacturing</span></div>
+            <a href="files/P3D_Packaging_Labeling.docx" style="font-size:.83em;color:var(--accent);padding:5px 12px;border:1px solid var(--border);border-radius:6px">📄 Download DOCX</a>
+        </div>
+        <div class="doc-content"><p><strong><a href="sub-p3d.html" style="color:var(--accent)">P3D</a>: PACKAGING</strong></p>
+<p><strong>&amp; LABELING</strong></p>
+<p>Sub-Project <a href="sub-p3d.html" style="color:var(--accent)">P3D</a> | Manufacturing &amp; Sourcing | Weeks 14–17</p>
+<p><em>Complete Packaging Specification: Inner Bag Wrapper, Card/Sleeve,
+DTC Multi-Pack Formats, B2B Bulk Packaging, Barcode Strategy, Insert
+Card, Compostable Materials Sourcing, and Amazon FBA Compliance</em></p>
+<p>March 2026 | Confidential</p>
+<p>Executive Summary</p>
+<p><strong>Packaging is the brand’s first physical touchpoint with the
+customer.</strong> Before a runner touches the poncho, they touch the
+packaging. Before they feel the warmth, they see the metallic lining
+through the semi-transparent wrapper. Before they read the Amazon
+listing, they scan the QR code on the card. Every packaging component
+must simultaneously: communicate the brand story (sustainability +
+warmth + runner authenticity), comply with regulatory requirements (BPI
+mark, allergy notice, suffocation warning), satisfy channel requirements
+(Amazon FBA dimensions, FNSKU, suffocation text), and BE COMPOSTABLE
+ITSELF (walking the talk — a non-compostable wrapper on a compostable
+poncho is a brand-destroying contradiction).</p>
+<p><strong>This document specifies every packaging component across 3
+channels:</strong> individual DTC (Amazon/Shopify single unit), DTC
+multi-pack (3-pack and 6-pack bundles), and B2B bulk (50/100-unit master
+cartons for race delivery). It defines the barcode strategy across 4
+barcode types, the insert card that drives post-purchase engagement, the
+sourcing plan for 7 compostable packaging materials, and the complete
+Amazon FBA compliance checklist.</p>
+<p>1. Individual Wrapper Design: Compostable Film Inner Bag</p>
+<p><strong>The inner bag is the primary individual packaging
+unit.</strong> It protects the poncho during storage, transport, and
+shelf display while communicating the brand identity and regulatory
+information. The semi-transparent PLA film allows the metallized poncho
+lining to shimmer through — this is an intentional design choice that
+visually differentiates from generic opaque poly bags.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 42%" />
+<col style="width: 38%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Element</strong></td>
+<td><strong>Specification</strong></td>
+<td><strong>Rationale</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Material</strong></td>
+<td>Compostable PLA film, 30–40µm, semi-transparent (allows metallized
+poncho lining to show through)</td>
+<td>Semi-transparency communicates “warmth technology” at first glance —
+the silver metallic shimmer visible through the wrapper signals “this is
+not a garbage bag.”</td>
+</tr>
+<tr class="odd">
+<td><strong>Dimensions</strong></td>
+<td>130mm × 180mm (5.1″ × 7.1″) — fits the folded poncho at
+6″×4.5″×0.75″ with 0.5″ margin on each side</td>
+<td>Snug fit prevents the poncho from shifting inside. Not vacuum-sealed
+(allows air for shelf stability).</td>
+</tr>
+<tr class="even">
+<td><strong>Seal method</strong></td>
+<td>Heat-sealed on 3 sides; top edge left open for poncho insertion,
+then heat-sealed last. Alternative: bottom-fold + side-seal (converted
+from tubular film)</td>
+<td>Standard compostable bag construction. Factory can produce on
+existing PLA film converting lines.</td>
+</tr>
+<tr class="odd">
+<td><strong>Printing (front)</strong></td>
+<td>Brand logo (Earth Green, top center), product name (“Compostable
+Race-Start Warmth Poncho”), BPI Certification Mark (or “Certification
+Pending”), “Patent Pending” notice, QR code (bottom right, per <a href="sub-p1b.html" style="color:var(--accent)">P1B</a> Sec
+6.2)</td>
+<td>Print in 1–2 colors using compostable flexo ink on the PLA film. QR
+code links to brand.com/scan (composting instructions + feedback form +
+email capture).</td>
+</tr>
+<tr class="even">
+<td><strong>Printing (back)</strong></td>
+<td>Composting instruction icons (4-step lifecycle per <a href="sub-p1b.html" style="color:var(--accent)">P1B</a> Sec 6),
+“Contains natural rubber latex” allergy warning, legal disclaimers (“For
+single use. Drizzle-resistant, not waterproof.”), country of origin,
+batch number placeholder</td>
+<td>Keep back panel informational — front is brand, back is instructions
++ compliance.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sticker seal</strong></td>
+<td>40mm circle, compostable cellulose, brand logo + BPI mark. Applied
+over the top heat-seal to indicate the package is
+unopened/tamper-evident</td>
+<td>Sticker serves dual purpose: tamper-evidence (consumer knows unit is
+new) and brand reinforcement (small brand touchpoint).</td>
+</tr>
+<tr class="even">
+<td><strong>Compostability</strong></td>
+<td>ENTIRE wrapper (film + ink + sticker + adhesive) must be
+compostable. PLA film: BPI-certifiable. Sticker: cellulose-based.
+Adhesive: compostable hot-melt (BASF EPOTAL series or Henkel DORUS
+compostable adhesive). Ink: certified compostable (Sun Chemical SunUno
+Solimax AP).</td>
+<td>If ANY packaging component is not compostable, the “fully
+compostable product + packaging” claim collapses. Verify each component
+per <a href="sub-p2d.html" style="color:var(--accent)">P2D</a> Section 3 framework.</td>
+</tr>
+</tbody>
+</table>
+<p>2. Card/Sleeve Design</p>
+<p><strong>The card/sleeve wraps around or accompanies the inner bag,
+providing:</strong> the brand story surface (too much content for the
+small inner bag alone), the retail/expo shelf presence (the card is what
+a customer sees when browsing), and the barcode + regulatory surface
+(UPC, FNSKU, allergy notice, origin). It is the equivalent of a “box”
+for a product that doesn’t need a box.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Element</strong></td>
+<td><strong>Specification</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Material</strong></td>
+<td>Compostable card stock — uncoated kraft or recycled board, 300–400
+gsm. Sources: Mohawk Options (100% PCW recycled, FSC), Arjowiggins Inuit
+Recycled, or French Paper recycled stock. Must be compostable or
+recyclable.</td>
+</tr>
+<tr class="odd">
+<td><strong>Dimensions</strong></td>
+<td>130mm × 60mm (5.1″ × 2.4″) — wraps around the sealed inner bag as a
+belly band or slides into a pocket slot on the bag</td>
+</tr>
+<tr class="even">
+<td><strong>Print (front)</strong></td>
+<td>Brand logo, product name, tagline (“Race Warm. Leave No Trace.” or
+winning tagline from <a href="sub-p1a.html" style="color:var(--accent)">P1A</a>/<a href="sub-p1c.html" style="color:var(--accent)">P1C</a>), hero image (runner in poncho at dawn —
+simplified illustration or photo), “$9.99” price (for retail/expo
+display units only)</td>
+</tr>
+<tr class="odd">
+<td><strong>Print (back)</strong></td>
+<td>Brand origin story (50-word version from <a href="sub-p1c.html" style="color:var(--accent)">P1C</a> Section 1.2), QR code
+(same as wrapper — brand.com/scan), social media handles (@brandname on
+Instagram, TikTok, Strava), website URL, barcode (UPC-A for retail,
+FNSKU for Amazon — or both)</td>
+</tr>
+<tr class="even">
+<td><strong>Print method</strong></td>
+<td>2–4 color offset or digital print on card stock. Soy-based or
+water-based ink (compostable/recyclable). Double-sided. Estimated cost:
+$0.08–$0.15/card at 5K+.</td>
+</tr>
+<tr class="odd">
+<td><strong>Design alignment</strong></td>
+<td>Card design must match <a href="sub-p1b.html" style="color:var(--accent)">P1B</a> visual identity system: Earth Green
+(#2D6A4F) + Dawn Gold (#D4A843) + Warm Charcoal (#2B2D2F) on Mist White
+(#F5F2EB) card stock. Typography: DM Sans headings, Inter body. Follow
+<a href="sub-p1b.html" style="color:var(--accent)">P1B</a> Section 12 brand guidelines outline.</td>
+</tr>
+</tbody>
+</table>
+<p>2.1 Card/Sleeve vs. Integrated Print on Inner Bag</p>
+<p>OPTION A (RECOMMENDED): Separate card/sleeve + plain or lightly
+printed inner bag. Advantages: card is cheaper to update (new tagline,
+new QR URL, new certification mark) without reprinting the inner bags.
+Card provides more print surface (double-sided card vs. single-side bag
+print). Card feels more “premium” than a printed plastic bag alone.
+Disadvantage: additional component to assemble (adds $0.05–$0.10
+assembly time per unit).</p>
+<p>OPTION B: Full-print inner bag with NO separate card. Advantages:
+single component, simpler assembly, lower material cost ($0.03–$0.05
+savings per unit). Disadvantage: less print surface, harder to update
+(must reprint bags for ANY change), feels less premium at shelf. Best
+for: B2B bulk orders where packaging is minimal and ponchos are
+distributed from bins, not displayed individually.</p>
+<p>3. DTC Multi-Pack Packaging</p>
+<p><strong>Multi-packs increase Average Order Value (AOV) on Amazon and
+Shopify</strong> while offering per-unit savings to the customer. The
+3-pack targets running friends and the 6-pack targets running clubs and
+families. Each multi-pack is a separate Amazon ASIN with its own UPC,
+FNSKU, and product listing.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 19%" />
+<col style="width: 28%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Format</strong></td>
+<td><strong>Contents</strong></td>
+<td><strong>Design</strong></td>
+<td><strong>Cost</strong></td>
+<td><strong>Pricing</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Single-unit (standard DTC)</strong></td>
+<td>1 poncho in inner bag + card/sleeve</td>
+<td>Individual unit as described in Sections 1–2. This is the Amazon FBA
+unit and the Shopify single-item order.</td>
+<td>$0.25–$0.40/unit all-in (bag $0.08–$0.12, card $0.08–$0.15, sticker
+$0.02–$0.03, assembly labor $0.05–$0.10)</td>
+<td>Standard</td>
+</tr>
+<tr class="odd">
+<td><strong>3-Pack (DTC bundle)</strong></td>
+<td>3 ponchos in individual inner bags, bundled in a kraft sleeve or
+band</td>
+<td>Race buddy pack: “One for you, one for a friend, one for race day.”
+Increases AOV on Amazon from $9.99 to $24.99–$27.99. Sleeve band wraps
+around 3 inner bags with a “3-PACK” callout.</td>
+<td>$0.85–$1.30/pack (3 inner bags + 3 cards + kraft band $0.10–$0.15 +
+assembly $0.10–$0.20)</td>
+<td>$24.99–$27.99 DTC ($8.33–$9.33/unit = slight discount from
+single)</td>
+</tr>
+<tr class="even">
+<td><strong>6-Pack (DTC/small B2B)</strong></td>
+<td>6 ponchos in individual inner bags, packed in a kraft mailer
+box</td>
+<td>Running club pack or family pack: “Enough for the whole crew.” Also
+works as a small B2B sample order for race directors. Box: kraft
+corrugated mailer (8″×6″×4″), branded with logo and composting
+message.</td>
+<td>$1.80–$2.80/pack (6 inner bags + 6 cards + kraft box $0.40–$0.60 +
+insert card $0.10 + assembly $0.20–$0.30)</td>
+<td>$49.99–$54.99 DTC ($8.33–$9.17/unit)</td>
+</tr>
+<tr class="odd">
+<td><strong>B2B sample kit</strong></td>
+<td>5 ponchos + sales materials (per <a href="sub-p3b.html" style="color:var(--accent)">P3B</a> Section 6)</td>
+<td>Already specified in <a href="sub-p3b.html" style="color:var(--accent)">P3B</a>. The packaging IS the B2B sample kit:
+branded kraft box with tissue paper, ponchos, data sheet, pricing sheet,
+FLIR card, etc.</td>
+<td>$15–$25/kit (see <a href="sub-p3b.html" style="color:var(--accent)">P3B</a> Section 6.1)</td>
+<td>N/A — sales tool, not for resale</td>
+</tr>
+</tbody>
+</table>
+<p>MULTI-PACK STRATEGY: Launch with single-unit only for the first 30
+days. Add 3-pack at Day 30–45 (once single-unit has 10+ reviews to
+anchor the product’s credibility). Add 6-pack at Day 60–90 (once 3-pack
+validates multi-unit demand). Each multi-pack piggybacks on the
+single-unit’s reviews and ratings through Amazon’s “variation” listing
+feature (single-unit, 3-pack, and 6-pack appear as size options on the
+same product page). This preserves review velocity on a single ASIN
+instead of splitting across 3 separate listings.</p>
+<p>4. B2B Bulk Packaging &amp; Palletization</p>
+<p><strong>B2B packaging serves race logistics teams, not individual
+consumers.</strong> Priority: ease of handling at the race venue
+(volunteers unpacking cartons at 5 AM in a parking lot), clear labeling
+(which carton has which co-brand design?), and product protection during
+transit (temperature, crush, moisture).</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 38%" />
+<col style="width: 42%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Component</strong></td>
+<td><strong>Specification</strong></td>
+<td><strong>Notes</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Master carton</strong></td>
+<td>Corrugated cardboard, single-wall, 400×300×250mm (16″×12″×10″) for
+50 units, or 400×300×500mm (16″×12″×20″) for 100 units</td>
+<td>Standard shipping carton. Double-wall corrugated for ocean freight
+(increased crush resistance). Single-wall acceptable for domestic
+ground.</td>
+</tr>
+<tr class="odd">
+<td><strong>Carton labeling</strong></td>
+<td>EACH carton labeled on 2 sides (long side) with: brand logo, product
+name, SKU, quantity (“50 UNITS” or “100 UNITS”), batch number,
+production date, “STORE BELOW 25°C / 77°F — KEEP DRY — FIFO”, PO number,
+destination (3PL or race venue address)</td>
+<td>Pre-printed carton labels ($0.05–$0.10/label) or factory prints
+directly on carton ($0.10–$0.20/carton). Include barcode (UPC or
+internal SKU barcode) on carton label for 3PL scan-in.</td>
+</tr>
+<tr class="even">
+<td><strong>Inner separation</strong></td>
+<td>50 or 100 individually packaged ponchos (each in inner bag +
+card/sleeve) laid flat in rows inside the carton. No loose fill needed —
+ponchos are lightweight and not fragile.</td>
+<td>For co-brand orders: each co-brand design in SEPARATE cartons with
+clear labeling. NEVER mix co-brand designs in the same carton.</td>
+</tr>
+<tr class="odd">
+<td><strong>Temperature indicator</strong></td>
+<td>1 temperature indicator strip per 10 cartons (e.g., cartons 1, 11,
+21 of a 25-carton shipment). Placed inside the carton on top of the
+ponchos.</td>
+<td>SpotSee or Cold Chain Technologies, threshold 40°C / 104°F,
+irreversible color change. Cost: $0.10–$0.15/strip. Per <a href="sub-p2e.html" style="color:var(--accent)">P2E</a> Section 11.3
+transport heat damage prevention.</td>
+</tr>
+<tr class="even">
+<td><strong>Palletization</strong></td>
+<td>Standard pallet: 1200×1000mm (EUR) or 48″×40″ (US). Stack: 4–5
+layers of master cartons per pallet. At 50 units/carton: 1 pallet =
+200–250 units (4–5 cartons/layer × 4–5 layers). Stretch-wrapped with
+pallet label showing: PO number, total units, total cartons, weight,
+destination.</td>
+<td>For ocean freight: pallets must meet ISPM-15 (heat-treated wood)
+requirements for international shipping. Alternatively: use
+ISPM-15-exempt pressed-wood pallets or plastic pallets.</td>
+</tr>
+<tr class="odd">
+<td><strong>Packing list</strong></td>
+<td>Paper packing list in a clear adhesive envelope on the outside of
+the lead carton on each pallet. Contains: PO number, SKU list, quantity
+per SKU, carton count, pallet count, total weight (gross + net), ship
+date, origin, destination.</td>
+<td>Also email the packing list to 3PL and founder before shipment
+arrives so the receiving team knows exactly what to expect.</td>
+</tr>
+</tbody>
+</table>
+<p>4.1 Race-Venue Delivery Checklist</p>
+<p>For B2B orders shipping directly to race venues: (1) Ship ≥3 weeks
+before race date. (2) Include delivery instructions on the shipping
+label: contact name (race operations manager), phone number, delivery
+window (“Deliver Monday–Friday 8 AM–5 PM only”), and venue location
+(“Deliver to Volunteer Staging Area, Entrance B”). (3) Email race
+operations manager with tracking number + expected delivery date +
+packing list. (4) Include a “Receiving Instructions” card on the outside
+of the lead carton: “Compostable Ponchos — Store indoors, below
+77°F/25°C, keep dry. Do not stack heavy items on top.” (5) Follow up by
+phone on the day of expected delivery to confirm receipt.</p>
+<p>5. Barcode Strategy: 4 Barcode Types</p>
+<p><strong>Different sales channels and logistics systems require
+different barcodes on the same product.</strong> Getting the barcode
+strategy right from Day 1 prevents: Amazon listing rejections (wrong or
+missing UPC), FBA receiving errors (no FNSKU), 3PL scan-in failures (no
+carton barcode), and retail rejection (non-GS1 barcode). This section
+maps which barcodes go where.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 14%" />
+<col style="width: 19%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Barcode Type</strong></td>
+<td><strong>Format</strong></td>
+<td><strong>Applied To</strong></td>
+<td><strong>Purpose &amp; Notes</strong></td>
+</tr>
+<tr class="even">
+<td><strong>UPC-A (retail/DTC)</strong></td>
+<td>12-digit barcode from GS1</td>
+<td>Single-unit poncho, 3-pack, 6-pack</td>
+<td>Required for: Amazon product listing (product identifier), Shopify
+POS, Fleet Feet retail, any retail channel. Register at gs1us.org ($250
++ $50/year for 1–10 products per <a href="sub-p2e.html" style="color:var(--accent)">P2E</a> Section 10.1).</td>
+</tr>
+<tr class="odd">
+<td><strong>FNSKU (Amazon FBA)</strong></td>
+<td>Amazon-assigned barcode</td>
+<td>ALL units shipped to FBA warehouses</td>
+<td>Applied as sticker label over UPC (Option A) or printed on
+card/sleeve by factory (Option B per <a href="sub-p2e.html" style="color:var(--accent)">P2E</a> Section 10.3). FNSKU is
+generated after product listing is created in Seller Central. Must be on
+EVERY individual unit in FBA inventory.</td>
+</tr>
+<tr class="even">
+<td><strong>Case barcode (ITF-14)</strong></td>
+<td>14-digit barcode for master cartons</td>
+<td>Master cartons of 50 or 100 units</td>
+<td>Optional but recommended for 3PL scan-in efficiency. Generated from
+the UPC by adding a packaging indicator digit. Place on carton label.
+Required by some large B2B customers (race organizations with formal
+receiving procedures).</td>
+</tr>
+<tr class="odd">
+<td><strong>Internal SKU barcode</strong></td>
+<td>Custom format (e.g., RSW-STD-2026-001)</td>
+<td>Internal inventory tracking at 3PL</td>
+<td>Optional. If 3PL uses their own WMS (warehouse management system),
+they may assign their own barcodes. Coordinate with 3PL during
+onboarding.</td>
+</tr>
+</tbody>
+</table>
+<p>5.1 Barcode Placement on Packaging</p>
+<p>INNER BAG: UPC-A barcode printed on the back of the inner bag
+(bottom-left corner, minimum 25mm × 20mm). This is the retail/universal
+barcode. CARD/SLEEVE: FNSKU barcode on the back of the card (for Amazon
+FBA units) OR UPC-A (for non-Amazon units). If producing a single card
+design: print UPC-A on the card, apply FNSKU sticker label over it for
+FBA units. This avoids maintaining two card print runs. MASTER CARTON:
+ITF-14 case code on the carton label (optional for V1; recommended for
+V1.5+ when 3PL/retail volume increases).</p>
+<p>5.2 Barcode File Management</p>
+<p>Store all barcode image files in a dedicated folder: /Barcodes/[SKU]/
+with files: [SKU]_UPC-A.eps (vector, for print), [SKU]_UPC-A.png
+(raster, for digital), [SKU]_FNSKU.pdf (generated from Seller Central),
+[SKU]_ITF-14.eps (if used). Provide barcode files to: factory (for inner
+bag print), card printer (for card/sleeve), and 3PL (for receiving
+setup). Confirm: all barcodes scan correctly before approving print
+files — test with a smartphone barcode scanner app (e.g., Scandit,
+Barcode Scanner).</p>
+<p>6. Insert Card Design</p>
+<p><strong>The insert card is the post-purchase engagement
+engine.</strong> It is the first thing the runner sees after opening the
+inner bag: a small, beautifully designed card sitting on top of the
+folded poncho. It must accomplish 4 things in 10 seconds of attention:
+teach them to USE the product, teach them to COMPOST it, connect them to
+the BRAND (QR → email → social), and invite them to REFER a friend.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Side</strong></td>
+<td><strong>Content</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Front side</strong></td>
+<td>Hero content: composting lifecycle infographic (4-step icon sequence
+from <a href="sub-p1b.html" style="color:var(--accent)">P1B</a> Section 6: Pack → Wear → Shed → Compost), tagline (“Race Warm.
+Leave No Trace.”), large QR code (brand.com/scan), “Scan for composting
+instructions + exclusive offers” call-to-action</td>
+</tr>
+<tr class="odd">
+<td><strong>Back side</strong></td>
+<td>Brand story (50-word version from <a href="sub-p1c.html" style="color:var(--accent)">P1C</a> Section 1.2), “How to Use” (3
+steps: 1. Open and unfold. 2. Wear at the start line. 3. Tear off at the
+gun — drop in compost bin.), social media handles + hashtag
+(#RaceWarmLeaveNoTrace or brand hashtag from <a href="sub-p1e.html" style="color:var(--accent)">P1E</a>), referral program URL
+(brand.com/refer — “Give a friend $5 off, get $5 off your next order”
+per <a href="sub-p1e.html" style="color:var(--accent)">P1E</a> Section 6), “Contains natural rubber latex” allergy notice</td>
+</tr>
+<tr class="even">
+<td><strong>Material</strong></td>
+<td>Same compostable card stock as the sleeve (300–400 gsm) OR lighter
+weight (200 gsm) for a separate insert card that slides inside the
+sleeve pocket. If using a separate insert: 80mm × 80mm (3.1″ × 3.1″)
+square card.</td>
+</tr>
+<tr class="odd">
+<td><strong>Print</strong></td>
+<td>2–4 color, double-sided, soy-based or water-based ink on
+compostable/recycled card stock. Cost: $0.05–$0.10/card at 5K+. Can be
+printed by the same print shop producing the card/sleeve (combine print
+run for cost efficiency).</td>
+</tr>
+<tr class="even">
+<td><strong>QR code specification</strong></td>
+<td>Dynamic QR (QR.io at $7/month or Bitly QR at $10/month per <a href="sub-p1b.html" style="color:var(--accent)">P1B</a>
+Section 6.2). Brand-colored (Earth Green modules on Mist White
+background). Brand logo in center. Minimum 20mm × 20mm (0.8″ × 0.8″).
+Test scanning from 6–12″ with 3+ phone models before production.</td>
+</tr>
+<tr class="odd">
+<td><strong>Design alignment</strong></td>
+<td>Insert card is the runner’s FIRST post-purchase touchpoint: the
+first thing they see after opening the inner bag (insert sits on top of
+the folded poncho). It must communicate: (A) how to use the product (3
+simple steps), (B) how to dispose of it (compost), and (C) how to
+connect with the brand (QR, social, referral). Visual design per <a href="sub-p1b.html" style="color:var(--accent)">P1B</a>
+brand guidelines.</td>
+</tr>
+</tbody>
+</table>
+<p>INSERT vs. SLEEVE: If using a card/sleeve (Section 2), the insert
+card content can be COMBINED onto the sleeve itself (front =
+brand/retail, back = composting instructions/QR/referral). This
+eliminates a separate insert component and saves $0.05–$0.10/unit.
+Decision: if the sleeve has enough print surface for all required
+content, combine. If not (e.g., sleeve is a narrow belly band), use a
+separate insert card. RECOMMENDED: combine onto a full-width sleeve
+(130×60mm front + back = 4 printable surfaces when accounting for
+inner-fold visibility) to minimize components.</p>
+<p>7. Compostable Packaging Materials: Sourcing Matrix</p>
+<p><strong>Every customer-facing packaging component must be either
+compostable or recyclable.</strong> A non-compostable wrapper, sticker,
+or ink on a compostable poncho destroys the brand’s credibility. This
+section maps every material, its compostable/recyclable status, sourcing
+options, and cost.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 21%" />
+<col style="width: 29%" />
+<col style="width: 12%" />
+<col style="width: 21%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Component</strong></td>
+<td><strong>Material Spec</strong></td>
+<td><strong>Sources</strong></td>
+<td><strong>Cost</strong></td>
+<td><strong>Sourcing Notes</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Compostable PLA inner bag (film)</strong></td>
+<td>PLA film, 30–40µm, semi-transparent, heat-sealable</td>
+<td>Factory sources (typically from same PLA film supplier as poncho
+material) OR specify separately: TIPA clear compostable film, Earthfirst
+PLA sealant, or NatureWorks Ingeo-based blown film from Chinese
+converter</td>
+<td>$0.08–$0.12/bag at 5K+</td>
+<td>Sourced by factory as part of poncho production BOM</td>
+</tr>
+<tr class="odd">
+<td><strong>Card stock (sleeve + insert)</strong></td>
+<td>Compostable or recycled kraft card, 200–400 gsm, uncoated</td>
+<td>Mohawk Options 100% PCW ($0.15–$0.25/sheet), Arjowiggins Inuit
+Recycled, French Paper recycled kraft. OR source from local printer who
+stocks recycled/FSC card.</td>
+<td>$0.08–$0.15/sleeve + $0.05–$0.10/insert</td>
+<td>Source separately from a US/UK print shop for faster turnaround and
+easier proofing than factory in China</td>
+</tr>
+<tr class="even">
+<td><strong>Sticker seal</strong></td>
+<td>Cellulose-based, 40mm circle, compostable adhesive</td>
+<td>NatureFlex label film (Futamura) with compostable adhesive. OR
+source from specialty label printer: Avery Dennison compostable label
+materials, Hub Labels (hublabels.com), or Lintec compostable label
+stock.</td>
+<td>$0.02–$0.03/sticker at 5K+</td>
+<td>Can be printed by the card/sleeve printer on the same order</td>
+</tr>
+<tr class="odd">
+<td><strong>Kraft mailer box (3-pack/6-pack)</strong></td>
+<td>Kraft corrugated, 200–300 gsm, branded</td>
+<td>EcoEnclose (ecoenclose.com) — specializes in eco-friendly e-commerce
+packaging. Offers: 100% recycled corrugated mailers, custom-printed,
+compostable ink. OR Packlane (packlane.com) for small-batch custom boxes
+(MOQ 10–50 units).</td>
+<td>$0.40–$0.80/box at 500+</td>
+<td>Order separately from poncho production; 2–3 week print +
+delivery</td>
+</tr>
+<tr class="even">
+<td><strong>Master carton</strong></td>
+<td>Corrugated cardboard, single or double-wall, plain or printed</td>
+<td>Factory sources (included in production BOM) OR specify: double-wall
+for ocean freight, single-wall for domestic. Recyclable (not compostable
+— master carton is shipping material, not consumer-facing).</td>
+<td>$0.50–$1.50/carton at 50+</td>
+<td>Standard factory supply; specify dimensions in PO</td>
+</tr>
+<tr class="odd">
+<td><strong>Compostable flexo ink (for inner bag print)</strong></td>
+<td>Certified compostable, 1–2 spot colors</td>
+<td>Sun Chemical SunUno Solimax AP (TÜV OK Compost certified),
+hubergroup flexo series (EN 13432 tested). Specify exact Pantone
+references for brand colors.</td>
+<td>Included in bag printing cost</td>
+<td>Specified in factory tech spec; factory procures</td>
+</tr>
+<tr class="even">
+<td><strong>Soy/water-based ink (for card stock)</strong></td>
+<td>Non-toxic, recyclable, low-VOC</td>
+<td>Standard from any commercial print shop. Soy-based ink is the
+industry default for offset printing on card stock. Verify: no heavy
+metals, no fluorinated compounds.</td>
+<td>Included in card printing cost</td>
+<td>Specified in print shop order</td>
+</tr>
+</tbody>
+</table>
+<p>7.1 Make vs. Buy Decision</p>
+<p>FACTORY-SOURCED (included in poncho BOM): inner bag, sticker seal,
+compostable flexo ink. These are produced by the poncho factory as part
+of the converting and packaging process. Advantage: single PO, single
+supplier, coordinated production. Disadvantage: less control over
+packaging material quality; factory may substitute cheaper materials
+without notification. Mitigation: specify exact materials in the PO and
+Tech Spec; verify materials during pre-shipment inspection.</p>
+<p>SEPARATELY SOURCED (ordered independently): card/sleeve, insert card,
+kraft mailer box (3-pack/6-pack). These are printed by a US/UK print
+shop and shipped to the 3PL for assembly with the poncho units.
+Advantage: faster turnaround for updates (new tagline, QR URL change,
+added certification mark), higher print quality on card stock vs.
+factory flexo on film, easier proofing (local printer vs. overseas
+factory). Disadvantage: additional coordination (two production streams
+converging at 3PL). Mitigation: order cards 2–3 weeks ahead of poncho
+delivery; cards arrive at 3PL before ponchos.</p>
+<p>8. Amazon FBA Packaging Compliance</p>
+<p><strong>Amazon FBA has specific packaging requirements that, if
+unmet, result in:</strong> units rejected at the fulfillment center
+(returned at seller’s expense), manual processing fees
+($0.15–$0.30/unit), listing suppression, or inventory stranding. This
+section maps every FBA requirement against the poncho’s packaging
+design.</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 81%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Requirement</strong></td>
+<td><strong>Specification</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Poly bag requirement</strong></td>
+<td>Amazon requires products in bags with an opening &gt;5″ to have a
+suffocation warning. The compostable inner bag (130×180mm = 5.1″×7.1″)
+has an opening of 5.1″ — RIGHT at the threshold. RECOMMENDATION: include
+the suffocation warning on the inner bag to be safe. Text: “WARNING: To
+avoid danger of suffocation, keep this bag away from babies and
+children.” Print in 18pt+ text (6mm+ height per Amazon). Also
+acceptable: print on the card/sleeve visible through the
+semi-transparent bag.</td>
+</tr>
+<tr class="odd">
+<td><strong>FNSKU labeling</strong></td>
+<td>EVERY unit in FBA must have an FNSKU barcode scannable by Amazon’s
+warehouse scanners. Options: (A) Print FNSKU stickers on Avery 30-up
+labels ($0.03–$0.05/label) and apply by hand or at 3PL. (B) Have factory
+print FNSKU on the card/sleeve (requires FNSKU number finalized before
+card production). (C) Have 3PL apply FNSKU stickers as part of FBA prep
+service ($0.10–$0.25/unit). RECOMMENDED: Option A for first order
+(flexible, fast). Option B for reorders. FNSKU must cover or replace the
+UPC barcode (only one barcode scannable by Amazon).</td>
+</tr>
+<tr class="even">
+<td><strong>Product dimensions &amp; weight</strong></td>
+<td>Measure the PACKAGED unit (inner bag + card/sleeve): Length × Width
+× Height in inches, weight in lbs/oz. Expected: 6″ × 4.5″ × 0.75″, ~4–5
+oz (0.25–0.31 lbs). This determines the FBA size tier: qualifies as
+“Small Standard-Size” (≤18″×14″×8″ and ≤20 oz). FBA fulfillment fee:
+$3.22–$3.68/unit. Storage fee: $0.78–$1.20/cubic foot/month (Q4 3×
+higher). Enter exact dimensions in Seller Central during listing
+creation.</td>
+</tr>
+<tr class="odd">
+<td><strong>Box content information</strong></td>
+<td>Amazon requires shippers to provide box content information for FBA
+shipments: how many units of which SKU are in each box. Provide via: (A)
+Seller Central “Send to Amazon” workflow (manual entry), or (B) 2D
+barcodes on each box (generated by Seller Central). Failure to provide
+accurate box content may result in manual processing fees
+($0.15/unit).</td>
+</tr>
+<tr class="even">
+<td><strong>Expiration date (if applicable)</strong></td>
+<td>Amazon requires expiration dates on perishable products. The poncho
+is NOT perishable and does NOT require an expiration date per Amazon’s
+current policy for non-food items. HOWEVER: if the product listing
+mentions a shelf life (e.g., “12-month shelf life”), Amazon may flag it.
+RECOMMENDATION: do NOT mention shelf life in the Amazon listing or
+packaging. Internally manage FIFO (<a href="sub-p2d.html" style="color:var(--accent)">P2D</a> Section 5) without
+consumer-facing expiration dates.</td>
+</tr>
+<tr class="odd">
+<td><strong>Prep requirements</strong></td>
+<td>Amazon may require additional prep depending on the category: (A)
+Bubble wrap or poly bagging for fragile items — NOT required for the
+poncho (not fragile). (B) “Ready to ship” — the inner bag IS the product
+packaging; no additional outer bag needed. (C) “Sold as set” label on
+multi-packs (3-pack, 6-pack) — required if multiple individual units are
+bundled together. Text: “This is a set. Do not separate.” Apply as
+sticker on the bundle sleeve/band. Verify all prep requirements in
+Seller Central &gt; FBA Inventory &gt; Prep Guidance for the specific
+ASIN.</td>
+</tr>
+</tbody>
+</table>
+<p>8.1 FBA Prep Service vs. DIY</p>
+<p>OPTION A: 3PL handles FBA prep ($0.15–$0.50/unit). 3PL receives
+poncho cartons from factory, applies FNSKU labels, applies suffocation
+warnings (if not already printed), creates FBA shipment in Seller
+Central, prints box content labels, palletizes per Amazon requirements,
+and ships to FBA fulfillment center. Recommended for: first order
+(learning the process), large orders (&gt;2,000 units), and ongoing
+operations (founder focuses on sales, not labeling). OPTION B: Founder
+handles FBA prep. Receive cartons at home or storage unit, apply FNSKU
+labels manually, create FBA shipment, pack into Amazon-approved boxes,
+ship via UPS/FedEx partnered carrier (discounted rates through Seller
+Central). Suitable for: very small first orders (&lt;500 units) to
+minimize 3PL costs. OPTION C: Factory handles FBA prep (ask during <a href="sub-p3a.html" style="color:var(--accent)">P3A</a>
+negotiation). Some factories, especially those with Amazon audit
+experience (ShinHigh), can apply FNSKU labels and pack to Amazon
+specifications before shipping. Saves 3PL fees but requires FNSKU number
+finalized before production — tight coordination needed.</p>
+<p>9. Timeline &amp; Budget</p>
+<p><strong>WEEK 14: Finalize inner bag artwork (brand logo, QR code,
+legal text). Finalize card/sleeve artwork per <a href="sub-p1b.html" style="color:var(--accent)">P1B</a> visual identity. Send
+both to respective printers/factory. Order GS1 UPC barcodes (if not
+already done per <a href="sub-p2e.html" style="color:var(--accent)">P2E</a> Section 10.1). Generate FNSKU from Seller
+Central.</strong></p>
+<p><strong>WEEK 15: Approve inner bag and card/sleeve print proofs.
+Order kraft mailer boxes for 3-pack/6-pack (EcoEnclose or Packlane, 2–3
+week lead). Design insert card (or combine content onto sleeve). Source
+compostable sticker seals. Finalize barcode placement on all packaging
+components.</strong></p>
+<p><strong>WEEK 16: Receive card/sleeve from printer. Receive sticker
+seals. All packaging components arrive at 3PL or founder’s location
+before poncho cartons arrive from factory. Verify: all barcodes scan
+correctly, suffocation warning visible, FNSKU matches Seller Central
+listing.</strong></p>
+<p><strong>WEEK 17: Poncho cartons arrive from factory. 3PL (or founder)
+assembles: poncho in inner bag + insert card + card/sleeve + sticker
+seal + FNSKU label = finished DTC unit. Pack multi-packs. Create FBA
+shipment. Ship to Amazon FBA fulfillment center. B2B units: standard
+ponchos in master cartons ship to 3PL for storage; co-brand units ship
+directly to race venues per <a href="sub-p3b.html" style="color:var(--accent)">P3B</a> Section 3.</strong></p>
+<p>BUDGET: Inner bag printing (included in factory BOM — $0
+incremental). Card/sleeve printing ($400–$750 for 5K–10K cards at
+$0.08–$0.15 each). Insert card printing ($250–$500 if separate, $0 if
+combined onto sleeve). Sticker seals ($100–$150 for 5K at $0.02–$0.03
+each). Kraft mailer boxes for multi-packs ($200–$400 for 500 boxes at
+$0.40–$0.80 each). FNSKU labels ($15–$50 for Avery label sheets). GS1
+registration ($250 if not already completed). TOTAL <a href="sub-p3d.html" style="color:var(--accent)">P3D</a>: $1,215–$2,100
+(excluding factory BOM items).</p>
+<p>10. Conclusion: Packaging Is the Product’s Introduction</p>
+<p><strong>A runner receiving the poncho from an Amazon box opens the
+mailer, sees a semi-transparent wrapper with a metallic shimmer inside,
+reads “Compostable Race-Start Warmth Poncho” on the sleeve, scans the QR
+code, and watches a 30-second composting video.</strong> Before they
+even unfold the poncho, they’ve experienced: the brand identity (Earth
+Green sleeve, professional design), the value proposition (warmth +
+sustainability), the product quality (metallic technology visible
+through wrapper), and the brand community (QR → email → social →
+referral). That 15-second unboxing sequence determines whether the
+runner becomes a repeat customer, a reviewer, and a referral source — or
+forgets the product by the end of the week.</p>
+<p><strong>Every packaging component must be compostable. No
+exceptions.</strong> The runner who drops the inner bag, sleeve, and
+sticker into a compost bin alongside the poncho completes the brand
+promise. The runner who finds a non-compostable sticker or plastic film
+in the packaging loses trust permanently. Walk the talk in every detail
+— from the NatureFlex wrapper to the soy-based ink on the kraft card to
+the cellulose sticker holding it shut.</p>
+</div></div></div><footer>Sustainable Race-Start Warmth Poncho — GTM Project · 60 Subprojects · 391 Tasks · ~120K Words · April 2026<br><a href="https://apseter.github.io/Retail_Ventures_Command_Center/">← Retail Ventures Command Center</a> · <a href="index.html">Project Home</a></footer></body></html>
